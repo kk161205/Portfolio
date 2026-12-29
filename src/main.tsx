@@ -9,29 +9,49 @@ const cvFile = "./Kushagra_Kulshrestha_CV.pdf";
 // With a mouse, a card grows over the page while the pointer rests on it. On a touch screen a tap opens it in the page.
 const mouse = matchMedia("(hover: hover) and (pointer: fine)");
 
-// Browsers only let a video start by itself without sound, so sound is one click away.
+// What the visitor last chose. The next video starts the same way.
+let quiet = false;
+let volume = 1;
+
 function Film({ p }: { p: Project }) {
   const video = useRef<HTMLVideoElement>(null);
-  const [sound, setSound] = useState(false);
-  return (
-    <>
-      <video ref={video} src={`./video/${p.video}`} poster={`./shots/${p.shot}`} controls muted autoPlay loop playsInline aria-label={`${p.name} video`} onVolumeChange={(e) => setSound(!e.currentTarget.muted && e.currentTarget.volume > 0)} />
-      <button
-        className="sound"
-        onClick={() => {
-          const v = video.current!;
-          if (!sound && !v.volume) v.volume = 1;
-          v.muted = sound;
-        }}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path className="horn" d="M3 9v6h4l5 4V5L7 9z" />
-          <path d={sound ? "M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" : "m16 9.5 5 5m0-5-5 5"} />
-        </svg>
-        {sound ? "Turn sound off" : "Turn sound on"}
-      </button>
-    </>
-  );
+  const blocked = useRef(false);
+
+  // Browsers may refuse sound until the visitor has clicked or pressed a key.
+  // Then the video starts muted, and the first click or key press turns the sound on.
+  useEffect(() => {
+    const v = video.current!;
+    v.volume = volume;
+    v.muted = quiet;
+    v.play().catch((e: DOMException) => {
+      if (e.name !== "NotAllowedError") return;
+      blocked.current = !v.muted;
+      v.muted = true;
+      v.play().catch(() => {});
+    });
+    const unmute = (e: MouseEvent | KeyboardEvent) => {
+      if (!blocked.current || ("key" in e && e.key === "Escape")) return;
+      blocked.current = v.muted = false;
+      // A click on the picture also pauses it, which nobody wants from the first click. The buttons are at the bottom.
+      if ("offsetY" in e && e.target === v && e.offsetY < v.clientHeight - 80) setTimeout(() => v.play());
+    };
+    document.addEventListener("click", unmute);
+    document.addEventListener("keydown", unmute);
+    return () => {
+      document.removeEventListener("click", unmute);
+      document.removeEventListener("keydown", unmute);
+      v.pause();
+    };
+  }, []);
+
+  const remember = () => {
+    const v = video.current!;
+    if (blocked.current && v.muted) return; // muted by the browser, not by the visitor
+    blocked.current = false;
+    quiet = v.muted;
+    volume = v.volume;
+  };
+  return <video ref={video} src={`./video/${p.video}`} poster={`./shots/${p.shot}`} controls loop playsInline aria-label={`${p.name} video`} onVolumeChange={remember} />;
 }
 
 function Card({ p, open, setOpen }: { p: Project; open: boolean; setOpen: (open: boolean) => void }) {
