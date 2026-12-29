@@ -17,6 +17,7 @@ export const me = {
   name: "Kushagra Kulshrestha",
   role: "AI engineer and full-stack developer",
   email: "kulshrestha.kushagrak1512@gmail.com",
+  site: "https://kushagrak.vercel.app",
   github: "https://github.com/kk161205",
   linkedin: "https://www.linkedin.com/in/kushagra-kulshrestha-b68630271/",
   headline: "I build AI products where a person makes the final call.",

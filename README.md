@@ -1,6 +1,6 @@
 # Portfolio
 
-The portfolio site and CV of Kushagra Kulshrestha. Built with React, TypeScript and Vite.
+The portfolio site and CV of Kushagra Kulshrestha, live at [kushagrak.vercel.app](https://kushagrak.vercel.app). Built with React, TypeScript and Vite.
 
 All the text for both lives in [`src/data.ts`](src/data.ts). To swap a project, change its entry there and put its screenshot in `public/shots/`.
 
