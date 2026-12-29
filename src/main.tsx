@@ -198,7 +198,7 @@ const Site = () => (
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
-        <a className="button" href={cvFile}>Download CV</a>
+        <a className="button" href={cvFile} download>Download CV</a>
       </div>
     </nav>
     <header id="top">
@@ -212,7 +212,7 @@ const Site = () => (
         <p className="role">{me.role}</p>
         <p className="intro">{me.intro}</p>
         <p className="contact">
-          <a className="button" href={cvFile}>Download CV</a>
+          <a className="button" href={cvFile} download>Download CV</a>
           <Contact />
         </p>
       </div>
