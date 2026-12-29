@@ -1,4 +1,16 @@
 :root { color-scheme: light; --navy: #17223f; --sky: #9fc6ff; --blue: #2458a8; --text: #1c2438; --soft: #5b6783; --line: #dfe5f0; --side: max(24px, calc(50vw - 560px)); }
+/* Scrollbar: a blue pill on a pale track, thinner inside an open project card */
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 14px; height: 14px; background: #e9eef8; }
+  ::-webkit-scrollbar-thumb { min-height: 56px; border: 3px solid #e9eef8; border-radius: 99px; background: linear-gradient(#5b93e6, var(--blue)) padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--blue) padding-box; }
+  ::-webkit-scrollbar-thumb:active { background: var(--navy) padding-box; }
+  .card::-webkit-scrollbar { width: 10px; background: none; }
+  .card::-webkit-scrollbar-track { margin-block: 12px; }
+  .card::-webkit-scrollbar-thumb { border: 2px solid transparent; background: #9db4da padding-box; }
+  .card::-webkit-scrollbar-thumb:hover { background: var(--blue) padding-box; }
+  @supports not selector(::-webkit-scrollbar) { * { scrollbar-color: var(--blue) #e9eef8; } .card { scrollbar-width: thin; } }
+}
 * { box-sizing: border-box; min-width: 0; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
 body { background: #fff; color: var(--text); font: 17px/1.55 "Instrument Sans Variable", system-ui, sans-serif; overflow-x: clip; }
@@ -18,8 +30,9 @@ nav :focus-visible, header :focus-visible, footer :focus-visible { outline-color
 nav { position: sticky; z-index: 2; top: 0; background: var(--navy); color: #d5dced; }
 nav > div { display: flex; align-items: center; gap: 28px; height: 68px; padding: 0 var(--side); font-size: 16px; }
 nav a { padding-block: 10px; text-decoration: none; }
-nav a:not(.name, .button):hover { color: #fff; text-decoration: underline; }
-nav .name { margin-right: auto; color: #fff; font-weight: 650; white-space: nowrap; }
+nav a:not(.logo, .button):hover { color: #fff; text-decoration: underline; }
+nav .logo { margin-right: auto; padding: 0; border-radius: 10px; }
+.logo img { display: block; }
 nav .button { padding: 8px 16px; font-size: 15px; }
 
 header { position: relative; overflow: hidden; background: var(--navy); color: #d5dced; }
@@ -69,6 +82,12 @@ footer { margin-top: 72px; padding: 32px var(--side); background: var(--navy); }
 footer b { margin-right: auto; font-size: 21px; }
 
 .open video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 70vh; background: #eeeee8; }
+.open .shot { position: relative; }
+.sound { position: absolute; top: 12px; right: 12px; display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 11px; border: 0; border-radius: 99px; background: #17223fe6; font-size: 15px; font-weight: 600; color: #fff; }
+.sound:hover { background: var(--blue); }
+.card .sound:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; border-radius: 99px; }
+.sound svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.sound .horn { fill: currentColor; stroke-linejoin: round; }
 .details { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; padding: 0 20px 18px; }
 .details p, .details li { font-size: 15.5px; line-height: 1.45; }
 .details p + p { margin-top: 8px; }
@@ -78,12 +97,12 @@ footer b { margin-right: auto; font-size: 21px; }
 .links > :first-child { background: var(--blue); color: #fff; }
 .links > :hover { border-color: var(--navy); background: var(--navy); color: #fff; }
 /* Grown over the page. The video keeps its size, and in a short window the text below it scrolls. */
-.card.over { position: absolute; z-index: 20; width: min(760px, 100vw - 24px); max-height: calc(100vh - 24px); overflow: auto; background: #fff; box-shadow: 0 24px 70px #0d173066, 0 0 0 1px #17223f1a; animation: grow 0.24s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.card.over { position: absolute; z-index: 20; width: min(760px, 100vw - 40px); max-height: calc(100vh - 24px); overflow: auto; background: #fff; box-shadow: 0 24px 70px #0d173066, 0 0 0 1px #17223f1a; animation: grow 0.24s cubic-bezier(0.2, 0.8, 0.3, 1); }
 .over video { max-height: calc(100vh - 140px); }
 @keyframes grow { from { opacity: 0.4; scale: 0.8; } }
 
 @media (max-width: 760px) {
-  nav a:not(.name, .button) { display: none; }
+  nav a:not(.logo, .button) { display: none; }
   nav > div { height: 60px; gap: 16px; }
   header svg { display: none; }
   .facts { grid-template-columns: 1fr 1fr; justify-content: stretch; }
