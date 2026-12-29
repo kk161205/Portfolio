@@ -1,0 +1,39 @@
+@page { size: A4; margin: 0; }
+:root { --brand: #2437d8; --deep: #10175a; --coral: #ff7a59; --tint: #e9ebff; --soft: #545a7d; }
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #fff; color: #14183d; font: 8.8pt/1.4 "Schibsted Grotesk Variable", system-ui, sans-serif; }
+main { width: 210mm; height: 296.8mm; margin: 0 auto; display: grid; grid-template: auto 1fr / 1fr 61mm; overflow: hidden; }
+a { color: inherit; text-underline-offset: 2px; }
+h1, h2, h3 { line-height: 1.1; letter-spacing: -0.015em; }
+
+header { grid-column: 1 / -1; padding: 9mm 13mm 7mm; background: var(--brand); color: #fff; }
+h1 { font-size: 33pt; font-weight: 800; letter-spacing: -0.03em; }
+.role { margin-top: 3pt; font-size: 14pt; font-weight: 600; color: #ffc3b3; }
+.contact { display: flex; gap: 14pt; margin-top: 9pt; font-size: 9pt; }
+.contact a { text-decoration: none; }
+
+.work { padding: 7mm 8mm 0 13mm; }
+.summary { font-size: 10pt; line-height: 1.42; margin-bottom: 10pt; }
+h2 { font-size: 14pt; font-weight: 800; color: var(--brand); }
+article { margin-top: 9pt; }
+h3 { display: flex; justify-content: space-between; align-items: baseline; font-size: 12pt; }
+h3 span { font-size: 8.8pt; font-weight: 500; letter-spacing: 0; color: var(--soft); }
+
+/* The same hand-off as on the site: it ends with a person. */
+ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); margin: 4pt 0; padding: 5pt 8pt 4pt; border-radius: 5pt; background: var(--deep); color: #d5d9fb; font-size: 8.4pt; line-height: 1.25; }
+ol li { position: relative; padding-top: 10pt; }
+ol li::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: 6pt; height: 6pt; border: 1.2pt solid #d5d9fb; border-radius: 50%; background: var(--deep); }
+ol li:not(:last-child)::after { content: ""; position: absolute; left: 6pt; right: 0; top: 2.5pt; height: 1pt; background: #5a65c4; }
+ol li:last-child { color: #ffb09b; font-weight: 650; }
+ol li:last-child::before { background: var(--coral); border-color: var(--coral); }
+
+ul { padding-left: 10pt; }
+ul li::marker { color: var(--coral); }
+.stack { display: flex; justify-content: space-between; gap: 10pt; margin-top: 2pt; color: var(--soft); }
+.stack span { display: flex; gap: 8pt; white-space: nowrap; color: var(--brand); font-weight: 600; }
+
+aside { padding: 7mm 9mm 0 8mm; background: var(--tint); }
+aside section + section { margin-top: 15pt; }
+aside p { margin-top: 6pt; }
+aside b { color: var(--deep); }

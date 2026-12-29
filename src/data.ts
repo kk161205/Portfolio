@@ -1,0 +1,131 @@
+// Everything the site and the CV say lives here. Edit this file, then run `npm run cv`.
+
+export type Project = {
+  name: string;
+  what: string; // one line, used on the site and the CV
+  when: string;
+  context: string;
+  story: string; // site only
+  points: string[]; // CV bullets, also shown on the site
+  steps: [string, string, string]; // the hand-off in the first screen, ending with the person
+  stack: string[];
+  shot: string;
+  shotAlt: string;
+  links: { label: string; href: string }[];
+};
+
+export const me = {
+  name: "Kushagra Kulshrestha",
+  role: "AI engineer and full-stack developer",
+  email: "kulshrestha.kushagrak1512@gmail.com",
+  github: "https://github.com/kk161205",
+  linkedin: "https://www.linkedin.com/in/kushagra-kulshrestha-b68630271/",
+  headline: "I build AI products where a person makes the final call.",
+  intro:
+    "I'm Kushagra Kulshrestha, an AI and full-stack developer studying B.Tech CSE (AI and ML) at GLA University, Mathura. I work mostly in Python, FastAPI and React. The AI does the legwork, tested code keeps the rules, and a person approves what matters.",
+  summary:
+    "B.Tech student in AI and machine learning who builds AI products end to end, from the agents and APIs to the React interface and the deployment. Led two teams of three as AI engineer. Microsoft certified in Azure and Azure AI Fundamentals.",
+};
+
+// Order matters: the first project is shown first.
+export const projects: Project[] = [
+  {
+    name: "Dubash",
+    what: "An AI agent that finds suppliers, bargains with them and brings back one decision",
+    when: "Dec 2026",
+    context: "Sarvam Year-End Hackathon",
+    story:
+      "Say what you need in any of 11 Indian languages. Dubash plans the order, searches the web for suppliers, talks to several at once in Hindi and English, and uses one offer to improve another. The bargaining rules are ordinary code, and the AI is never told your price limit, so it can't give it away.",
+    points: [
+      "Built a multilingual procurement agent that takes a request by voice, text or a photo of a bill and holds up to four supplier conversations at once.",
+      "Kept bargaining rules and approvals in tested code outside the model, which never learns the buyer's price limit.",
+      "Chose the right supplier in 36 of 36 jobs in sealed tests against AI-played suppliers, winning about half of the possible savings. No real shops were phoned.",
+    ],
+    steps: ["AI bargains", "Code compares offers", "You say yes"],
+    stack: ["Python", "FastAPI", "React", "Sarvam Voice Agents", "Tavily"],
+    shot: "dubash.webp",
+    shotAlt: "Dubash home page with a replay of the agent asking four suppliers for 50 chairs",
+    links: [
+      { label: "Live demo", href: "https://dubash.onrender.com" },
+      { label: "Video", href: "https://youtu.be/VeWMU_EpWx4" },
+      { label: "Code", href: "https://github.com/kk161205/Dubash" },
+    ],
+  },
+  {
+    name: "Rosterly",
+    what: "An HR and IT portal that keeps people, devices and access on one record",
+    when: "Aug – Nov 2026",
+    context: "Team lead",
+    story:
+      "When someone joins or leaves a company, HR, IT and their manager work from the same checklist, and nobody is signed off while they still hold a laptop. I led the team and was its AI engineer. I set up the base and the database, built the AI guide, handled integration and deployment, and worked on the backend and frontend alongside two teammates.",
+    points: [
+      "Led a team of three, set up the project base and PostgreSQL database, and integrated everyone's work.",
+      "Built an AI guide that answers from the user's own data and walks them through a task, stopping before the final button.",
+      "Contributed to the FastAPI backend and React frontend, including two-step sign-in and request approvals, and handled deployment and CI.",
+    ],
+    steps: ["AI shows the way", "API checks access", "You press save"],
+    stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Celery", "Redis", "Groq"],
+    shot: "rosterly.webp",
+    shotAlt: "Rosterly sign-in page",
+    links: [{ label: "Code", href: "https://github.com/kk161205/Rosterly" }],
+  },
+  {
+    name: "SpendOS",
+    what: "A multi-agent research system that finds, scores and ranks vendors for a purchase",
+    when: "Jan – Apr 2026",
+    context: "Team lead",
+    story:
+      "Describe what a company needs to buy, and a chain of AI agents searches the web for vendors and rates each one for risk and reliability. You choose how much cost, reliability and risk should count, and plain arithmetic turns that into the ranking. I led the team of three and was its AI engineer: I set up the base and the database, wrote most of the agents and the frontend, and handled integration and deployment.",
+    points: [
+      "Led a team of three as AI engineer, and wrote most of a LangGraph pipeline that finds vendors on the web and rates their risk and reliability.",
+      "Built most of the React frontend, where users weight cost, reliability and risk to rank vendors and follow progress live.",
+      "Set up the project base, the PostgreSQL database, CI and deployment.",
+    ],
+    steps: ["AI rates vendors", "Your weights rank them", "You pick one"],
+    stack: ["Python", "LangGraph", "FastAPI", "React", "PostgreSQL", "Redis", "Groq"],
+    shot: "spendos.webp",
+    shotAlt: "SpendOS sign-in page",
+    links: [{ label: "Code", href: "https://github.com/kk161205/SpendOS" }],
+  },
+  {
+    name: "AsliGhar",
+    what: "A checker that tells renters how likely a listing is to be a scam",
+    when: "Sep 2026",
+    context: "Solo project",
+    story:
+      "Scam listings reuse photos, give vague addresses and ask for too little rent. AsliGhar checks all three and gives a score out of 100 with the evidence behind it. A fixed formula sets the score, and the AI only explains it in plain words.",
+    points: [
+      "Built a rental scam checker that combines reverse image search, address checks and local rent comparison into one score out of 100.",
+      "Made the score a fixed formula with cited evidence, using the language model for reading addresses and writing the summary, never for scoring.",
+      "Covered the backend and frontend with about 275 automated tests.",
+    ],
+    steps: ["Code sets the score", "AI explains it", "Renter decides"],
+    stack: ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "SerpApi", "Groq"],
+    shot: "aslighar.webp",
+    shotAlt: "AsliGhar home page with a house whose photos, price and address are flagged",
+    links: [
+      { label: "Live demo", href: "https://asli-ghar.vercel.app" },
+      { label: "Code", href: "https://github.com/kk161205/AsliGhar" },
+    ],
+  },
+];
+
+export const skills: [string, string][] = [
+  ["Languages", "Python, TypeScript, JavaScript, SQL, Java"],
+  ["AI", "LLM agents, LangGraph, LangChain, RAG, prompt engineering, voice agents, semantic search"],
+  ["Backend", "FastAPI, PostgreSQL, SQLAlchemy, Celery, Redis, REST APIs"],
+  ["Frontend", "React, Vite, Tailwind CSS, TanStack Query"],
+  ["Testing and delivery", "pytest, Vitest, GitHub Actions, Docker, Render, Vercel, Azure fundamentals"],
+];
+
+// A section stays hidden on the site and the CV until it has an entry.
+export type Entry = { title: string; place: string; when: string };
+export const education: Entry[] = [
+  { title: "B.Tech CSE (AI and ML)", place: "GLA University, Mathura", when: "pursuing" },
+  { title: "Class 12, Science: 91.6%", place: "St. Andrews Sr. Sec. School, Agra (CBSE)", when: "2024" },
+  { title: "Class 10: 80.8%", place: "St. Andrews Sr. Sec. School, Agra (CBSE)", when: "2022" },
+];
+export const certifications: Entry[] = [
+  { title: "Azure AI Fundamentals", place: "Microsoft AI-900", when: "Dec 2025" },
+  { title: "Azure Fundamentals", place: "Microsoft AZ-900", when: "Jan 2025" },
+];
