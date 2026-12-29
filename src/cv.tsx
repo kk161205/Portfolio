@@ -24,6 +24,7 @@ const CV = () => (
       <p className="role">{me.role}</p>
       <p className="contact">
         <a href={`mailto:${me.email}`}>{me.email}</a>
+        <a href={me.site}>{short(me.site)}</a>
         <a href={me.github}>{short(me.github)}</a>
         <a href={me.linkedin}>{short(me.linkedin)}</a>
       </p>

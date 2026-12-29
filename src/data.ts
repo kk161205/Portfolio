@@ -5,23 +5,24 @@ export type Project = {
   what: string; // one line, used on the site and the CV
   when: string;
   context: string;
-  story: string; // site only
-  points: string[]; // CV bullets
+  story: string; // shown when the card on the site is opened
+  points: string[];
   stack: string[];
   shot: string;
   shotAlt: string;
   links: { label: string; href: string }[];
+  video: string; // a file in public/video, played without sound
 };
 
 export const me = {
   name: "Kushagra Kulshrestha",
   role: "AI engineer and full-stack developer",
   email: "kulshrestha.kushagrak1512@gmail.com",
+  site: "https://kushagrak.vercel.app",
   github: "https://github.com/kk161205",
   linkedin: "https://www.linkedin.com/in/kushagra-kulshrestha-b68630271/",
-  headline: "I build AI products where a person makes the final call.",
   intro:
-    "I'm Kushagra Kulshrestha, an AI and full-stack developer studying B.Tech CSE (AI and ML) at GLA University, Mathura. I work mostly in Python, FastAPI and React. The AI does the legwork, tested code keeps the rules, and a person approves what matters.",
+    "I build AI products end to end, from the agents and APIs to the React interface and the deployment. I have led two teams of three, and I interned at Veratas Technology.",
   summary:
     "B.Tech student in AI and machine learning who builds AI products end to end, from the agents and APIs to the React interface and the deployment. Led two teams of three as AI engineer. Microsoft certified in Azure, Azure AI and Azure Data Fundamentals.",
 };
@@ -34,7 +35,7 @@ export const projects: Project[] = [
     when: "Dec 2026",
     context: "Sarvam Year-End Hackathon",
     story:
-      "Say what you need in any of 11 Indian languages. Dubash plans the order, searches the web for suppliers, talks to several at once in Hindi and English, and uses one offer to improve another. The bargaining rules are ordinary code, and the AI is never told your price limit, so it can't give it away.",
+      "Say what you need in any of 11 Indian languages. Dubash plans the order, searches the web for suppliers, talks to several at once in Hindi and English, and uses one offer to improve another. You make the final decision.",
     points: [
       "Built a multilingual procurement agent that takes a request by voice, text or a photo of a bill and holds up to four supplier conversations at once.",
       "Kept bargaining rules and approvals in tested code outside the model, which never learns the buyer's price limit.",
@@ -42,6 +43,7 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "FastAPI", "React", "Sarvam Voice Agents", "Tavily"],
     shot: "dubash.webp",
+    video: "dubash.mp4",
     shotAlt: "Dubash home page with a replay of the agent asking four suppliers for 50 chairs",
     links: [
       { label: "Live demo", href: "https://dubash.onrender.com" },
@@ -55,7 +57,7 @@ export const projects: Project[] = [
     when: "Aug – Nov 2026",
     context: "Team lead",
     story:
-      "When someone joins or leaves a company, HR, IT and their manager work from the same checklist, and nobody is signed off while they still hold a laptop. I led the team and was its AI engineer. I set up the base and the database, built the AI guide, handled integration and deployment, and worked on the backend and frontend alongside two teammates.",
+      "When someone joins or leaves a company, HR, IT and their manager work from the same checklist, and nobody is signed off while they still hold a laptop. Requests go to the right approver by themselves.",
     points: [
       "Led a team of three, set up the project base and PostgreSQL database, and integrated everyone's work.",
       "Built an AI guide that answers from the user's own data and walks them through a task, stopping before the final button.",
@@ -63,7 +65,8 @@ export const projects: Project[] = [
     ],
     stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Celery", "Redis", "Groq"],
     shot: "rosterly.webp",
-    shotAlt: "Rosterly sign-in page",
+    video: "rosterly.mp4",
+    shotAlt: "Rosterly home page with requests waiting for approval, in an example company",
     links: [
       { label: "Live site", href: "https://rosterly-alpha.vercel.app" },
       { label: "Code", href: "https://github.com/kk161205/Rosterly" },
@@ -75,7 +78,7 @@ export const projects: Project[] = [
     when: "Jan – Apr 2026",
     context: "Team lead",
     story:
-      "Describe what a company needs to buy, and a chain of AI agents searches the web for vendors and rates each one for risk and reliability. You choose how much cost, reliability and risk should count, and plain arithmetic turns that into the ranking. I led the team of three and was its AI engineer: I set up the base and the database, wrote most of the agents and the frontend, and handled integration and deployment. The vendors in the picture are examples.",
+      "Describe what a company needs to buy, and a chain of AI agents searches the web for vendors and rates each one for risk and reliability. You choose how much cost, reliability and risk count, and a simple formula ranks the vendors.",
     points: [
       "Led a team of three as AI engineer, and wrote most of a LangGraph pipeline that finds vendors on the web and rates their risk and reliability.",
       "Built most of the React frontend, where users weight cost, reliability and risk to rank vendors and follow progress live.",
@@ -83,6 +86,7 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "LangGraph", "FastAPI", "React", "PostgreSQL", "Redis", "Groq"],
     shot: "spendos.webp",
+    video: "spendos.mp4",
     shotAlt: "SpendOS results page ranking three example vendors by score",
     links: [
       { label: "Live demo", href: "https://spend-os.vercel.app" },
@@ -95,7 +99,7 @@ export const projects: Project[] = [
     when: "Sep 2026",
     context: "Solo project",
     story:
-      "Scam listings reuse photos, give vague addresses and ask for too little rent. AsliGhar checks all three and gives a score out of 100 with the evidence behind it. A fixed formula sets the score, and the AI only explains it in plain words.",
+      "Scam listings reuse photos, give vague addresses and ask for too little rent. AsliGhar checks all three, gives a score out of 100 and shows the evidence behind it.",
     points: [
       "Built a rental scam checker that combines reverse image search, address checks and local rent comparison into one score out of 100.",
       "Made the score a fixed formula with cited evidence, using the language model for reading addresses and writing the summary, never for scoring.",
@@ -103,6 +107,7 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "SerpApi", "Groq"],
     shot: "aslighar.webp",
+    video: "aslighar.mp4",
     shotAlt: "AsliGhar home page with a house whose photos, price and address are flagged",
     links: [
       { label: "Live demo", href: "https://asli-ghar.vercel.app" },
@@ -143,4 +148,17 @@ export const certifications: Entry[] = [
   { title: "Azure Data Fundamentals", place: "Microsoft DP-900", when: "Nov 2026" },
   { title: "Azure AI Fundamentals", place: "Microsoft AI-900", when: "Dec 2025" },
   { title: "Azure Fundamentals", place: "Microsoft AZ-900", when: "Jan 2025" },
+];
+
+// Site only.
+export const facts: [string, string][] = [
+  ["Intern, Veratas", "May – Jul 2026"],
+  ["Led two teams of three", "Rosterly and SpendOS"],
+  ["3 Microsoft certificates", "Azure, Azure AI and Azure Data"],
+  ["B.Tech CSE (AI and ML)", "Graduating in 2028"],
+];
+export const earlier = [
+  { name: "Lexora", what: "which answers questions about documents with RAG", href: "https://github.com/kk161205/Lexora" },
+  { name: "PageGenie", what: "AI agents that build web pages", href: "https://github.com/kk161205/PAGEGENIE" },
+  { name: "IMPACT-AI", what: "AI agents that write posts", href: "https://github.com/kk161205/IMPACT-AI" },
 ];
