@@ -114,8 +114,9 @@ function Card({ p, open, setOpen }: { p: Project; open: boolean; setOpen: (open:
         {open && (
           <div className="details" id={id}>
             <p className="links">
-              {p.links.map((l) => (
-                <a key={l.label} href={l.href} aria-label={`${p.name}: ${l.label}`}>{l.label === "Video" ? "Full video" : l.label}</a>
+              {/* The card already plays the video. Its link is for the CV. */}
+              {p.links.filter((l) => l.label !== "Video").map((l) => (
+                <a key={l.label} href={l.href} aria-label={`${p.name}: ${l.label}`}>{l.label}</a>
               ))}
               {!over && <button onClick={() => setOpen(false)}>Close</button>}
             </p>
