@@ -121,7 +121,7 @@ export const skills: [string, string][] = [
 // A section stays hidden on the site and the CV until it has an entry.
 export type Entry = { title: string; place: string; when: string };
 export const education: Entry[] = [
-  { title: "B.Tech CSE (AI and ML)", place: "GLA University, Mathura", when: "pursuing" },
+  { title: "B.Tech CSE (AI and ML)", place: "GLA University, Mathura", when: "expected 2028" },
   { title: "Class 12, Science: 91.6%", place: "St. Andrews Sr. Sec. School, Agra (CBSE)", when: "2024" },
   { title: "Class 10: 80.8%", place: "St. Andrews Sr. Sec. School, Agra (CBSE)", when: "2022" },
 ];
