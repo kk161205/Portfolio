@@ -82,12 +82,6 @@ footer { margin-top: 72px; padding: 32px var(--side); background: var(--navy); }
 footer b { margin-right: auto; font-size: 21px; }
 
 .open video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 70vh; background: #eeeee8; }
-.open .shot { position: relative; }
-.sound { position: absolute; top: 12px; right: 12px; display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 11px; border: 0; border-radius: 99px; background: #17223fe6; font-size: 15px; font-weight: 600; color: #fff; }
-.sound:hover { background: var(--blue); }
-.card .sound:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; border-radius: 99px; }
-.sound svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.sound .horn { fill: currentColor; stroke-linejoin: round; }
 .details { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; padding: 0 20px 18px; }
 .details p, .details li { font-size: 15.5px; line-height: 1.45; }
 .details p + p { margin-top: 8px; }

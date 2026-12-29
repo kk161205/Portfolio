@@ -11,7 +11,7 @@ export type Project = {
   shot: string;
   shotAlt: string;
   links: { label: string; href: string }[];
-  video: string; // a file in public/video, starts without sound
+  video: string; // a file in public/video, starts with sound if the browser allows it
 };
 
 export const me = {
