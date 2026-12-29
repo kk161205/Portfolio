@@ -9,6 +9,31 @@ const cvFile = "./Kushagra_Kulshrestha_CV.pdf";
 // With a mouse, a card grows over the page while the pointer rests on it. On a touch screen a tap opens it in the page.
 const mouse = matchMedia("(hover: hover) and (pointer: fine)");
 
+// Browsers only let a video start by itself without sound, so sound is one click away.
+function Film({ p }: { p: Project }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [sound, setSound] = useState(false);
+  return (
+    <>
+      <video ref={video} src={`./video/${p.video}`} poster={`./shots/${p.shot}`} controls muted autoPlay loop playsInline aria-label={`${p.name} video`} onVolumeChange={(e) => setSound(!e.currentTarget.muted && e.currentTarget.volume > 0)} />
+      <button
+        className="sound"
+        onClick={() => {
+          const v = video.current!;
+          if (!sound && !v.volume) v.volume = 1;
+          v.muted = sound;
+        }}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path className="horn" d="M3 9v6h4l5 4V5L7 9z" />
+          <path d={sound ? "M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" : "m16 9.5 5 5m0-5-5 5"} />
+        </svg>
+        {sound ? "Turn sound off" : "Turn sound on"}
+      </button>
+    </>
+  );
+}
+
 function Card({ p, open, setOpen }: { p: Project; open: boolean; setOpen: (open: boolean) => void }) {
   const place = useRef<HTMLLIElement>(null);
   const card = useRef<HTMLDivElement>(null);
@@ -78,7 +103,7 @@ function Card({ p, open, setOpen }: { p: Project; open: boolean; setOpen: (open:
       <div className={`card${open ? " open" : ""}${over ? " over" : ""}`} ref={card}>
         <div className="shot">
           {open ? (
-            <video src={`./video/${p.video}`} poster={`./shots/${p.shot}`} controls muted autoPlay loop playsInline aria-label={`${p.name} video, no sound`} />
+            <Film p={p} />
           ) : (
             <img src={`./shots/${p.shot}`} alt={p.shotAlt} width={1280} height={800} loading="lazy" />
           )}
@@ -147,7 +172,7 @@ const Site = () => (
   <>
     <nav aria-label="Main">
       <div>
-        <a className="name" href="#top">{me.name}</a>
+        <a className="logo" href="#top" aria-label={`${me.name}, back to top`}><img src="./favicon.svg" alt="" width={40} height={40} /></a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
