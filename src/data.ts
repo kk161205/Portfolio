@@ -22,7 +22,7 @@ export const me = {
   github: "https://github.com/kk161205",
   linkedin: "https://www.linkedin.com/in/kushagra-kulshrestha-b68630271/",
   intro:
-    "I build AI products end to end, from the agents and APIs to the React interface and the deployment. I have led two teams of three, and I interned at Veratas Technology.",
+    "Building AI products from the first rough sketch to something people can open and use. Agents that do the thinking, systems that keep them running, and screens that make it all feel simple.",
   summary:
     "B.Tech student in AI and machine learning who builds AI products end to end, from the agents and APIs to the React interface and the deployment. Led two teams of three as AI engineer. Microsoft certified in Azure, Azure AI and Azure Data Fundamentals.",
 };
